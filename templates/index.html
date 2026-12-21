@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Harcama Takipçisi</title>
+    </head>  
+    <body>
+        <h1>Harcama Takipçisi</h1>
+
+        <form method="POST">
+            <input type="text" name="aciklama" placeholder="Açıklama" required>
+            <input type="number" name="tutar" step="any" placeholder="Tutar" required>
+            <button type="submit">Ekle</button>
+        </form>
+
+        <h2>Harcamalar</h2>
+        <ul>
+            {% for h in harcamalar %}
+            <li>{{ h.aciklama }}: {{ h.tutar }} TL</li>
+            {% endfor %}
+        </ul>
+        <h3>Toplam: {{ toplam }} TL</h3>
+    </body>  
+</html>
