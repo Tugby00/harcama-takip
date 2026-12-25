@@ -26,7 +26,13 @@ def tablo_olustur():
 def anasayfa():
     if request.method == "POST":
         aciklama = request.form["aciklama"]
-        tutar = float(request.form["tutar"].replace(",", "."))
+        ham = request.form["tutar"].strip()
+        if "," in ham:
+            ham = ham.replace(".", "").replace(",", ".")
+        try:
+            tutar = float(ham)
+        except ValueError:
+            return redirect("/")
         with baglan() as con:
             con.execute(
                 "INSERT INTO harcamalar (aciklama, tutar) VALUES (?, ?)",
