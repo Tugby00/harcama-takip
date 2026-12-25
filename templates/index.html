@@ -1,24 +1,57 @@
 <!DOCTYPE html>
 <html lang="tr">
-    <head>
-        <meta charset="UTF-8">
-        <title>Harcama Takipçisi</title>
-    </head>  
-    <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Harcama Takipçisi</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; }
+        .kart { max-width: 520px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        h1 { margin-top: 0; color: #2c3e50; }
+        form.ekle { display: flex; gap: 8px; margin-bottom: 20px; }
+        input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+        input[name="aciklama"] { flex: 2; min-width: 0; }
+        input[name="tutar"] { flex: 1; min-width: 0; }
+        button { padding: 10px 14px; border: none; border-radius: 6px; background: #2e86de; color: #fff; font-size: 15px; cursor: pointer; }
+        button:hover { background: #1b6ec2; }
+        .sil { background: #e74c3c; padding: 6px 10px; font-size: 13px; }
+        .sil:hover { background: #c0392b; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .tutar { font-weight: bold; margin-right: 10px; }
+        .toplam { margin-top: 20px; font-size: 20px; text-align: right; color: #2c3e50; }
+        .bos { color: #888; text-align: center; padding: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="kart">
         <h1>Harcama Takipçisi</h1>
 
-        <form method="POST">
+        <form class="ekle" method="POST">
             <input type="text" name="aciklama" placeholder="Açıklama" required>
-            <input type="number" name="tutar" step="any" placeholder="Tutar" required>
+            <input type="text" inputmode="decimal" name="tutar" placeholder="Tutar" required>
             <button type="submit">Ekle</button>
         </form>
 
-        <h2>Harcamalar</h2>
+        {% if harcamalar %}
         <ul>
             {% for h in harcamalar %}
-            <li>{{ h.aciklama }}: {{ h.tutar }} TL</li>
+            <li>
+                <span>{{ h["aciklama"] }}</span>
+                <span>
+                    <span class="tutar">{{ "%.2f"|format(h["tutar"]) }} TL</span>
+                    <form method="POST" action="/sil/{{ h['id'] }}" style="display:inline;">
+                        <button class="sil" type="submit">Sil</button>
+                    </form>
+                </span>
+            </li>
             {% endfor %}
         </ul>
-        <h3>Toplam: {{ toplam }} TL</h3>
-    </body>  
+        {% else %}
+        <p class="bos">Henüz harcama yok.</p>
+        {% endif %}
+
+        <div class="toplam">Toplam: <strong>{{ "%.2f"|format(toplam) }} TL</strong></div>
+    </div>
+</body>
 </html>
